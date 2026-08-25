@@ -1,0 +1,6 @@
+# Valktek Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://valktek.com/sitemap.xml
