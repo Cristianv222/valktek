@@ -1,6 +1,7 @@
 <script>
   import { Smartphone, Globe, Cpu, Database } from 'lucide-svelte';
   import { onMount } from 'svelte';
+  import { animate, stagger } from 'animejs';
 
   const whatsappUrl = "https://wa.me/593961278095?text=Hola%20Valktek,%20necesito%20informaci%C3%B3n%20sobre%20sus%20servicios";
 
@@ -33,10 +34,27 @@
   ];
 
   onMount(() => {
+    let hasAnimated = false;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('reveal-active');
+
+          if (!hasAnimated && sectionElement) {
+            hasAnimated = true;
+            try {
+              animate(sectionElement.querySelectorAll('.service-card-item'), {
+                translateY: [40, 0],
+                opacity: [0, 1],
+                scale: [0.95, 1],
+                delay: stagger(140),
+                duration: 800,
+                easing: 'outCubic'
+              });
+            } catch (err) {
+              console.warn("Anime.js service stagger error:", err);
+            }
+          }
         } else {
           entry.target.classList.remove('reveal-active');
         }
@@ -74,6 +92,39 @@
       }
     }
   }
+
+  function handleCardMouseMove(e, cardEl) {
+    if (window.innerWidth < 1024) return;
+    const rect = cardEl.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / 12;
+    const rotateY = (centerX - x) / 12;
+
+    try {
+      animate(cardEl, {
+        rotateX: rotateX,
+        rotateY: rotateY,
+        scale: 1.02,
+        duration: 300,
+        easing: 'outQuad'
+      });
+    } catch (err) {}
+  }
+
+  function handleCardMouseLeave(cardEl) {
+    try {
+      animate(cardEl, {
+        rotateX: 0,
+        rotateY: 0,
+        scale: 1,
+        duration: 500,
+        easing: 'outQuad'
+      });
+    } catch (err) {}
+  }
 </script>
 
 <section id="servicios" bind:this={sectionElement} class="py-12 md:py-20 relative bg-[var(--bg-primary)] transition-colors duration-250">
@@ -95,14 +146,18 @@
       onmouseleave={() => isPaused = false}
       ontouchstart={() => isPaused = true}
       ontouchend={() => isPaused = false}
-      class="mt-8 flex lg:grid flex-nowrap lg:grid-cols-4 overflow-x-auto snap-x snap-mandatory gap-4 pb-3 lg:pb-0 scrollbar-none reveal-up w-full"
+      class="mt-8 flex lg:grid flex-nowrap lg:grid-cols-4 overflow-x-auto snap-x snap-mandatory gap-4 pb-3 lg:pb-0 scrollbar-none reveal-up w-full perspective-1000"
     >
       {#each services as service, idx}
         {@const ServiceIcon = service.icon}
-        <div class="w-full min-w-full lg:min-w-0 snap-start p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex flex-col justify-between space-y-4 transition-all shrink-0 lg:shrink">
+        <div 
+          onmousemove={(e) => handleCardMouseMove(e, e.currentTarget)}
+          onmouseleave={(e) => handleCardMouseLeave(e.currentTarget)}
+          class="service-card-item w-full min-w-full lg:min-w-0 snap-start p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[#00BDB0]/50 shadow-md hover:shadow-xl hover:shadow-[#00BDB0]/10 flex flex-col justify-between space-y-4 transition-colors shrink-0 lg:shrink cursor-pointer"
+        >
           
           <div class="space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-[#00BDB0]/15 flex items-center justify-center text-[#00BDB0]">
+            <div class="w-10 h-10 rounded-xl bg-[#00BDB0]/15 flex items-center justify-center text-[#00BDB0] group-hover:scale-110 transition-transform">
               <ServiceIcon class="w-5 h-5" />
             </div>
 

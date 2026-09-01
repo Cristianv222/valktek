@@ -1,10 +1,16 @@
 <script>
   import { Calculator, CheckCircle2, Zap, ArrowRight, ShieldCheck, DollarSign, Clock } from 'lucide-svelte';
+  import { onMount } from 'svelte';
+  import { animate } from 'animejs';
 
   // State
   let selectedProjectType = $state('webapp');
   let selectedModules = $state(['auth', 'dashboard']);
   let selectedSpeed = $state('standard');
+
+  // Animated displayed numbers
+  let animatedTotal = $state(970);
+  let animatedTraditional = $state(2425);
 
   const projectTypes = [
     { id: 'webapp', name: 'Web App / SaaS', basePrice: 750, weeks: 3 },
@@ -35,7 +41,7 @@
     }
   }
 
-  // Calculated values
+  // Derived targets
   let currentTypeObj = $derived(projectTypes.find(p => p.id === selectedProjectType) || projectTypes[0]);
   let modulesCost = $derived(selectedModules.reduce((acc, modId) => {
     const mod = availableModules.find(m => m.id === modId);
@@ -44,13 +50,36 @@
 
   let speedObj = $derived(speedOptions.find(s => s.id === selectedSpeed) || speedOptions[0]);
 
-  let estimatedTotal = $derived(Math.round((currentTypeObj.basePrice + modulesCost) * speedObj.multiplier));
-  let traditionalAgencyCost = $derived(Math.round(estimatedTotal * 2.5));
+  let targetEstimatedTotal = $derived(Math.round((currentTypeObj.basePrice + modulesCost) * speedObj.multiplier));
+  let targetTraditionalAgencyCost = $derived(Math.round(targetEstimatedTotal * 2.5));
   let estimatedWeeks = $derived(
     selectedSpeed === 'express' 
       ? Math.max(1, Math.round(currentTypeObj.weeks * 0.75))
       : currentTypeObj.weeks
   );
+
+  // Trigger Anime.js transition whenever total target changes
+  $effect(() => {
+    const targetVal = targetEstimatedTotal;
+    const tradVal = targetTraditionalAgencyCost;
+
+    let obj = { val: animatedTotal, trad: animatedTraditional };
+    try {
+      animate(obj, {
+        val: targetVal,
+        trad: tradVal,
+        duration: 650,
+        easing: 'outCubic',
+        onUpdate: () => {
+          animatedTotal = Math.round(obj.val);
+          animatedTraditional = Math.round(obj.trad);
+        }
+      });
+    } catch (err) {
+      animatedTotal = targetVal;
+      animatedTraditional = tradVal;
+    }
+  });
 </script>
 
 <section id="cotizador" class="py-20 md:py-28 relative bg-[#08101D] bg-cyber-grid">
@@ -86,7 +115,7 @@
               <button
                 type="button"
                 onclick={() => selectedProjectType = type.id}
-                class="p-4 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between {selectedProjectType === type.id ? 'bg-[#00BDB0]/15 border-[#00BDB0] text-white shadow-md' : 'bg-[#0F1C2E] border-[#1E2E45] text-slate-300 hover:border-slate-600'}"
+                class="p-4 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between {selectedProjectType === type.id ? 'bg-[#00BDB0]/20 border-[#00BDB0] text-white shadow-md shadow-[#00BDB0]/10' : 'bg-[#0F1C2E] border-[#1E2E45] text-slate-300 hover:border-slate-600'}"
               >
                 <div class="font-title font-bold text-sm">{type.name}</div>
                 <div class="text-xs text-slate-400 mt-2 font-mono">Desde ${type.basePrice} USD</div>
@@ -105,7 +134,7 @@
               <button
                 type="button"
                 onclick={() => toggleModule(mod.id)}
-                class="p-3 rounded-xl text-left border text-xs font-medium transition-all cursor-pointer flex items-center justify-between {selectedModules.includes(mod.id) ? 'bg-[#00BDB0]/20 border-[#00BDB0] text-white' : 'bg-[#0F1C2E] border-[#1E2E45] text-slate-400 hover:text-slate-200'}"
+                class="p-3 rounded-xl text-left border text-xs font-medium transition-all cursor-pointer flex items-center justify-between {selectedModules.includes(mod.id) ? 'bg-[#00BDB0]/25 border-[#00BDB0] text-white' : 'bg-[#0F1C2E] border-[#1E2E45] text-slate-400 hover:text-slate-200'}"
               >
                 <span class="flex items-center gap-2">
                   <CheckCircle2 class="w-4 h-4 {selectedModules.includes(mod.id) ? 'text-[#00BDB0]' : 'text-slate-600'}" />
@@ -127,7 +156,7 @@
               <button
                 type="button"
                 onclick={() => selectedSpeed = speed.id}
-                class="p-3.5 rounded-xl text-left border text-xs transition-all cursor-pointer {selectedSpeed === speed.id ? 'bg-[#00BDB0]/20 border-[#00BDB0] text-white' : 'bg-[#0F1C2E] border-[#1E2E45] text-slate-400'}"
+                class="p-3.5 rounded-xl text-left border text-xs transition-all cursor-pointer {selectedSpeed === speed.id ? 'bg-[#00BDB0]/25 border-[#00BDB0] text-white' : 'bg-[#0F1C2E] border-[#1E2E45] text-slate-400'}"
               >
                 <div class="font-bold font-title text-sm">{speed.name}</div>
                 <div class="text-[11px] text-slate-400 mt-1">{speed.text}</div>
@@ -143,7 +172,7 @@
         <div class="glass-card rounded-2xl p-6 sm:p-8 border border-[#00BDB0]/40 space-y-6 shadow-2xl bg-[#08101D] cyan-glow-box">
           
           <div class="border-b border-[#1E2E45] pb-4">
-            <span class="text-xs font-mono text-[#00BDB0] uppercase tracking-wider">RESUMEN DE ESTIMACIÓN</span>
+            <span class="text-xs font-mono text-[#00BDB0] uppercase tracking-wider font-semibold">RESUMEN DE ESTIMACIÓN</span>
             <h3 class="font-title text-2xl font-bold text-white mt-1">Tu Proyecto Valktek</h3>
           </div>
 
@@ -162,14 +191,14 @@
             </div>
           </div>
 
-          <!-- Total Price Big Display -->
+          <!-- Total Price Big Display with Smooth Anime.js Counter -->
           <div class="p-5 rounded-xl bg-[#0F1C2E] border border-[#1E2E45] text-center space-y-2">
             <div class="text-xs text-slate-400 font-mono uppercase">Inversión Estimada Valktek</div>
             <div class="font-title text-4xl sm:text-5xl font-bold text-[#00BDB0] tracking-tight">
-              ${estimatedTotal} <span class="text-xs font-normal text-slate-400">USD</span>
+              ${animatedTotal} <span class="text-xs font-normal text-slate-400">USD</span>
             </div>
             <div class="text-[11px] text-slate-400 line-through">
-              Costo en agencia tradicional: ~${traditionalAgencyCost} USD
+              Costo en agencia tradicional: ~${animatedTraditional} USD
             </div>
           </div>
 
@@ -180,7 +209,7 @@
 
           <a 
             href="#contacto" 
-            class="w-full flex items-center justify-center px-6 py-4 rounded-xl bg-[#00BDB0] hover:bg-[#00D8C9] text-slate-950 font-bold text-sm transition-all shadow-lg shadow-[#00BDB0]/20"
+            class="w-full flex items-center justify-center px-6 py-4 rounded-xl bg-[#00BDB0] hover:bg-[#00D8C9] text-slate-950 font-bold text-sm transition-all shadow-lg shadow-[#00BDB0]/20 hover:scale-[1.02]"
           >
             <span>Confirmar Esta Cotización</span>
             <ArrowRight class="w-4 h-4 ml-2" />
