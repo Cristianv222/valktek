@@ -64,7 +64,13 @@
       const x = Math.cos(t) * R, y = Math.sin(t) * R;
       a.set([x, y * Math.cos(tilt), y * Math.sin(tilt)], i * 3);
     });
-    // 4 contacto: esfera dispersa y amplia
+    // 4 soporte: disco en espiral (galaxia de nodos conectados)
+    make((i, a) => {
+      const arm = i % 4, d = Math.pow(rnd(i, 9), 0.7) * 7.5 + 0.4;
+      const ang = d * 0.9 + arm * (Math.PI / 2) + (rnd(i, 10) - 0.5) * 0.35;
+      a.set([Math.cos(ang) * d, (rnd(i, 11) - 0.5) * 0.7, Math.sin(ang) * d * 0.55 - 1], i * 3);
+    });
+    // 5 contacto: esfera dispersa y amplia
     make((i, a) => {
       const u = rnd(i, 6) * Math.PI * 2, v = Math.acos(2 * rnd(i, 7) - 1), R = 5 + rnd(i, 8) * 4;
       a.set([R * Math.sin(v) * Math.cos(u), R * Math.sin(v) * Math.sin(u), R * Math.cos(v)], i * 3);
@@ -105,8 +111,8 @@
     const dustPts = new THREE.Points(dg, dm);
     scene.add(dustPts);
 
-    const colors = ['#00E5D5', '#4C9AFF', '#00E5D5', '#7C5CFF', '#00F5B0'].map((h) => new THREE.Color(h));
-    const camZ = [14, 15, 12, 15, 17];
+    const colors = ['#00E5D5', '#4C9AFF', '#00E5D5', '#7C5CFF', '#4C9AFF', '#00F5B0'].map((h) => new THREE.Color(h));
+    const camZ = [14, 15, 12, 15, 14, 17];
     const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
     let raf, t0 = performance.now(), prevCh = 0;

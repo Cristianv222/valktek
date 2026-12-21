@@ -1,7 +1,7 @@
 <script>
   let { 
     title = "Valktek | Empresa de Software a Medida y Tecnología en Ecuador",
-    description = "Desarrollo de software a medida en Ecuador y alojamiento administrado en la nube. Sistemas de gestión para talleres mecánicos (Open Motors), agropecuario (AgroTotal), restaurantes y hoteles (Aurora System) y tiendas e-commerce (VP Motos) con Facturación Electrónica SRI.",
+    description = "Desarrollo de software a medida y soporte de TI para empresas en Ecuador: correo corporativo, asesoría, compra de equipos, respaldos y alojamiento en la nube. Sistemas de gestión para talleres mecánicos (Open Motors), agropecuario (AgroTotal), restaurantes y hoteles (Aurora System) y tiendas e-commerce (VP Motos) con Facturación Electrónica SRI.",
     canonical = "https://valktek.com",
     image = "https://valktek.com/developer-workspace.jpg",
     keywords = "valktek, valktek ecuador, valktek.com, empresa de tecnologia ecuador, software a medida ecuador, sistema de talleres mecanicos ecuador, open motors, software agropecuario ecuador, agrototal, control de quintales, sistema para restaurantes ecuador, aurora system, facturacion electronica sri ecuador, tiendas virtuales ecuador, e-commerce sincronizado, valktek cloud"

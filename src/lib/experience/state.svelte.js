@@ -3,7 +3,8 @@ export const ui = $state({
   entered: false,
   sound: false,
   subtitle: '',
-  chapter: 0
+  chapter: 0,
+  auto: true
 });
 
 // No reactivo: se actualiza cada frame

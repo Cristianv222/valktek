@@ -11,9 +11,12 @@
   }
 </script>
 
-<header class="hud" class:on={ui.entered}>
+<header class="hud" class:on={ui.entered} class:solid={ui.chapter === 4}>
   <a class="brand" href="/" aria-label="Valktek"><img src="/logo-transparent.png" alt="Valktek" /></a>
   <div class="right">
+    <button class="snd" onclick={() => (ui.auto = !ui.auto)} aria-pressed={ui.auto}>
+      <span class="lbl">{ui.auto ? '❚❚ Pausar' : '▶ Seguir historia'}</span><span class="ico">{ui.auto ? '❚❚' : '▶'}</span>
+    </button>
     <button class="snd" onclick={toggleSound} aria-pressed={ui.sound} aria-label={ui.sound ? 'Silenciar' : 'Activar sonido'}>
       <span class="bars" class:off={!ui.sound}><i></i><i></i><i></i><i></i></span>
       <span class="lbl">{ui.sound ? 'Sonido' : 'Silencio'}</span>
@@ -35,10 +38,12 @@
 <style>
   .hud { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 4vw, 48px); opacity: 0; transform: translateY(-14px); transition: all 1s .3s; pointer-events: none; }
   .hud.on { opacity: 1; transform: none; }
+  .hud.solid { background: rgba(3,6,13,.88); backdrop-filter: blur(10px); padding-top: 12px; padding-bottom: 12px; }
   .hud > * { pointer-events: auto; }
   .brand img { height: 46px; display: block; }
   .right { display: flex; align-items: center; gap: 14px; }
   .snd { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); color: #cbd5e1; padding: 9px 14px; border-radius: 999px; font: 500 11px 'Manrope', sans-serif; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); }
+  .ico { display: none; }
   .snd:hover { border-color: #00E5D5; }
   .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
   .bars i { width: 2px; background: #00E5D5; height: 100%; animation: eq 1s ease-in-out infinite; }
@@ -58,5 +63,5 @@
   .dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #64748b; transition: all .3s; }
   .rail button.active .dot { background: #00E5D5; border-color: #00E5D5; box-shadow: 0 0 12px #00E5D5; transform: scale(1.3); }
   @keyframes eq { 0%,100% { height: 25% } 50% { height: 100% } }
-  @media (max-width: 640px) { .rail { display: none } .lbl { display: none } .demo { display: none } }
+  @media (max-width: 640px) { .rail { display: none } .lbl { display: none } .ico { display: inline }  .demo { display: none } }
 </style>
