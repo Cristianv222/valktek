@@ -33,7 +33,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6, .font-title {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Manrope', sans-serif;
   letter-spacing: 0.03em;
   color: var(--text-primary);
   word-break: break-word;

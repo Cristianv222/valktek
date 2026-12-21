@@ -1,17 +1,19 @@
 <script>
   let { 
-    title = "Valktek | Software a Medida, Sistemas POS SRI & Nube en Ecuador",
+    title = "Valktek | Empresa de Software a Medida y Tecnología en Ecuador",
     description = "Desarrollo de software a medida en Ecuador y alojamiento administrado en la nube. Sistemas de gestión para talleres mecánicos (Open Motors), agropecuario (AgroTotal), restaurantes y hoteles (Aurora System) y tiendas e-commerce (VP Motos) con Facturación Electrónica SRI.",
     canonical = "https://valktek.com",
     image = "https://valktek.com/developer-workspace.jpg",
-    keywords = "software a medida ecuador, sistema de talleres mecanicos ecuador, open motors, software agropecuario ecuador, agrototal, control de quintales, sistema para restaurantes ecuador, aurora system, facturacion electronica sri ecuador, tiendas virtuales ecuador, e-commerce sincronizado, valktek cloud"
+    keywords = "valktek, valktek ecuador, valktek.com, empresa de tecnologia ecuador, software a medida ecuador, sistema de talleres mecanicos ecuador, open motors, software agropecuario ecuador, agrototal, control de quintales, sistema para restaurantes ecuador, aurora system, facturacion electronica sri ecuador, tiendas virtuales ecuador, e-commerce sincronizado, valktek cloud"
   } = $props();
 
   // Rich Snippets JSON-LD Schemas (Google Structured Data)
   const schemaOrganization = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://valktek.com/#organization",
     "name": "Valktek",
+    "alternateName": ["Valktek Software", "Valktek.com", "Valktek Ecuador"],
     "url": "https://valktek.com",
     "logo": "https://valktek.com/logo.png",
     "description": "Empresa ecuatoriana de desarrollo de software a medida y alojamiento administrado en la nube.",
@@ -25,6 +27,17 @@
       "contactType": "sales",
       "availableLanguage": ["Spanish"]
     }
+  };
+
+  const schemaWebSite = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://valktek.com/#website",
+    "name": "Valktek",
+    "alternateName": "Valktek Software",
+    "url": "https://valktek.com",
+    "inLanguage": "es-EC",
+    "publisher": { "@id": "https://valktek.com/#organization" }
   };
 
   const schemaSoftwareOpenMotors = {
@@ -104,6 +117,7 @@
 
   <!-- Google Structured Data / JSON-LD Rich Snippets -->
   {@html `<script type="application/ld+json">${JSON.stringify(schemaOrganization)}</script>`}
+  {@html `<script type="application/ld+json">${JSON.stringify(schemaWebSite)}</script>`}
   {@html `<script type="application/ld+json">${JSON.stringify(schemaSoftwareOpenMotors)}</script>`}
   {@html `<script type="application/ld+json">${JSON.stringify(schemaSoftwareAgroTotal)}</script>`}
   {@html `<script type="application/ld+json">${JSON.stringify(schemaSoftwareAurora)}</script>`}

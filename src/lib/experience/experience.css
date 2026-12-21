@@ -1,0 +1,6 @@
+html { background: #03060d; scroll-behavior: auto; }
+html.locked, html.locked body { overflow: hidden; }
+body { background: #03060d !important; color: #fff; overflow-x: hidden; }
+::selection { background: #00E5D5; color: #03060d; }
+/* títulos */
+.serif { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -0.035em; }
