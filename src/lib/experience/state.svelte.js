@@ -15,5 +15,7 @@ export const exp = {
   cf: 0, // capítulo en coma flotante (0..4)
   mx: 0,
   my: 0,
-  burst: 0
+  burst: 0,
+  away: false, // true cuando el visitante salió de la pestaña o ventana
+  pc: [0, 0, 0, 0, 0, 0] // progreso (0..1) dentro de cada capítulo
 };

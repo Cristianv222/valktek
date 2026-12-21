@@ -75,7 +75,7 @@
       const now = performance.now(), dt = Math.min(0.5, (now - last) / 1000); // reloj real; el tope solo evita saltos al volver a la pestaña
       last = now;
       exp.vh = innerHeight;
-      if (ui.entered && ui.auto && !reduced) {
+      if (ui.entered && ui.auto && !reduced && !exp.away) {
         if (!wasAuto || Math.abs(scrollY - ay) > 6) ay = scrollY; // salto externo: seguir desde ahí
         const max = document.documentElement.scrollHeight - innerHeight;
         const ci = Math.min(5, Math.floor(exp.cf));
@@ -86,7 +86,7 @@
       }
       wasAuto = ui.entered && ui.auto;
       exp.y = scrollY;
-      exp.sy += (exp.y - exp.sy) * (reduced ? 1 : 0.09);
+      exp.sy += (exp.y - exp.sy) * (reduced ? 1 : 1 - Math.exp(-dt * 5.5)); // independiente de los fps
       const mid = exp.sy + exp.vh * 0.5;
       let cur = 0;
 
@@ -95,6 +95,7 @@
         const top = el.offsetTop, h = el.offsetHeight;
         const p = clamp((exp.sy - top) / (h - exp.vh));
         el.style.setProperty('--p', p.toFixed(4));
+        exp.pc[i] = p;
         if (mid >= top) { cur = i; exp.cf = i + clamp((mid - top) / h); }
 
         const trk = el.querySelector('.track');
